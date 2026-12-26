@@ -9,31 +9,21 @@
   let { children, totalSlides }: Props = $props();
 
   let currentSlide = $state(0);
-  let lastNavTime = $state(0);
-  const NAV_DEBOUNCE_MS = 200;
-
-  function canNavigate(): boolean {
-    const now = Date.now();
-    if (now - lastNavTime < NAV_DEBOUNCE_MS) return false;
-    lastNavTime = now;
-    return true;
-  }
 
   function next() {
-    if (!canNavigate()) return;
     if (currentSlide < totalSlides - 1) {
       currentSlide++;
     }
   }
 
   function prev() {
-    if (!canNavigate()) return;
     if (currentSlide > 0) {
       currentSlide--;
     }
   }
 
   function handleKeydown(event: KeyboardEvent) {
+    if (event.repeat) return;
     if (event.key === 'ArrowRight' || event.key === ' ') {
       event.preventDefault();
       next();
@@ -44,15 +34,9 @@
   }
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onclick={next} onkeydown={handleKeydown} />
 
-<div
-  class="relative h-screen w-screen cursor-pointer overflow-hidden outline-none"
-  role="button"
-  tabindex="0"
-  onclick={next}
-  onkeydown={handleKeydown}
->
+<div class="relative h-screen w-screen cursor-pointer overflow-hidden">
   {@render children(currentSlide)}
 
   <!-- Navigation hints -->
