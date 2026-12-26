@@ -1,5 +1,12 @@
 <script lang="ts">
   import { fade, scale, fly } from 'svelte/transition';
+  import aiagentData from '$lib/parsed/aiagent';
+  import claudeData from '$lib/parsed/claude';
+  import discordData from '$lib/parsed/discord';
+  import raycastData from '$lib/parsed/raycast';
+  import spotifyData from '$lib/parsed/spotify';
+  import steamData from '$lib/parsed/steam';
+  import wakatimeData from '$lib/parsed/wakatime';
 
   interface Props {
     active: boolean;
@@ -7,15 +14,22 @@
 
   let { active }: Props = $props();
 
+  const STEAM_HOURS_ESTIMATE = 600;
+
   const stats = {
     officialWraps: 5,
     customWraps: 3,
-    totalMessages: 10237 + 5273 + 9314, // Discord + Claude + AI Agent
-    totalHours: 942 + 259 + 750 + 600, // Spotify minutes/60 + Discord voice + Wakatime + Steam estimation
-    gamesPlayed: 29,
-    achievementsUnlocked: 135,
-    songsListened: 4641,
-    clipboardPastes: 1482
+    totalMessages: discordData.messagesSent + claudeData.totalMessages + aiagentData.messages,
+    totalHours: Math.floor(
+      spotifyData.minutesListened / 60 +
+        discordData.hoursInVoice +
+        wakatimeData.summary.total_hours +
+        STEAM_HOURS_ESTIMATE
+    ),
+    gamesPlayed: steamData.summary.gamesPlayed,
+    achievementsUnlocked: steamData.summary.achievementsUnlocked,
+    songsListened: spotifyData.totalSongs,
+    clipboardPastes: raycastData.extensions.top.find((e) => e.name === 'Clipboard History')!.opens
   };
 </script>
 
