@@ -31,10 +31,6 @@
   import middleImage1 from '$lib/assets/middle_image_1.jpeg';
   import middleImage2 from '$lib/assets/middle_image_2.jpeg';
   import lastImage from '$lib/assets/last_image.png';
-  import raycastSummary from '$lib/assets/raycast-summary.png';
-  import raycastApplications from '$lib/assets/raycast-applications.png';
-  import raycastExtensions from '$lib/assets/raycast-extensions.png';
-  import raycastUsage from '$lib/assets/raycast-usage.png';
 
   const TOTAL_SLIDES = 15;
 </script>
@@ -83,16 +79,7 @@
     <SpotifySlide active={currentSlide === 7} data={spotifyData} />
 
     <!-- Slide 9: Raycast -->
-    <RaycastSlide
-      active={currentSlide === 8}
-      data={raycastData}
-      images={{
-        summary: raycastSummary,
-        applications: raycastApplications,
-        extensions: raycastExtensions,
-        usage: raycastUsage
-      }}
-    />
+    <RaycastSlide active={currentSlide === 8} data={raycastData} />
 
     <!-- Slide 10: Coding -->
     <CodingSlide active={currentSlide === 9} data={wakatimeData} />
